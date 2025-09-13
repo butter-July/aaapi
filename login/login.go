@@ -69,7 +69,9 @@ func Login(c echo.Context) error {
 	if err := bcrypt.CompareHashAndPassword([]byte(user.Email), []byte(user.Password)); err != nil {
 		c.JSON(http.StatusUnauthorized, "password or email wrong")
 	}
+
 	toString, _ := util.GenerateToken(user.Id, user.Password)
 	c.JSON(http.StatusOK, toString)
 	return nil
+
 }
