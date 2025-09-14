@@ -2,17 +2,16 @@ package login
 
 import (
 	"aaapi/util"
-	"context"
 	"database/sql"
-	"fmt"
 	"net/http"
+	"strconv"
+
 	//"strconv"
 	"time"
 
-	"aaapi/User"
+	"github.com/golang-jwt/jwt/v4"
 	//"github.com/golang-jwt/jwt/v4"
 	"github.com/labstack/echo/v4"
-	"golang.org/x/crypto/bcrypt"
 )
 
 type UsersInfo struct {
@@ -26,30 +25,30 @@ func (DB *UsersInfo) checkId(email string) bool {
 }
 func Login(c echo.Context) error {
 
-	/*	Id, err := strconv.Atoi(c.FormValue("id"))
-		password := c.FormValue("password")
-		util.GenerateToken(Id, password)
-		claims := &util.Claims{
-			Username: "admin",
-			Id:       1,
-			Email:    "admin",
-			Password: password,
-			RegisteredClaims: jwt.RegisteredClaims{
-				ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour * time.Duration(1))),
-			},
-			CreatedAt: time.Now(),
-			//这是注册了吧
-		}
+	Id, err := strconv.Atoi(c.FormValue("id"))
+	password := c.FormValue("password")
+	util.GenerateToken(Id, password)
+	claims := &util.Claims{
+		Username: "admin",
+		Id:       1,
+		Email:    "admin",
+		Password: password,
+		RegisteredClaims: jwt.RegisteredClaims{
+			ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour * time.Duration(1))),
+		},
+		CreatedAt: time.Now(),
+		//这是注册了吧
+	}
 
-		tokens := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
-		t, err := tokens.SignedString([]byte("secret_key"))
-		if err != nil {
-			panic(err)
-		}
+	tokens := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
+	t, err := tokens.SignedString([]byte("secret_key"))
+	if err != nil {
+		panic(err)
+	}
 
-		return c.JSON(http.StatusOK, echo.Map{"token": t})
-	*/ //我在干嘛，为什么获得了一个token在网页界面啊
-	var userdb UsersInfo
+	return c.JSON(http.StatusOK, echo.Map{"token": t})
+	//我在干嘛，为什么获得了一个token在网页界面啊.原来他是一个jwt，可是为什么是无效的
+	/*var userdb UsersInfo
 	var user User.User
 
 	if err := c.Bind(&user); err != nil {
@@ -73,5 +72,5 @@ func Login(c echo.Context) error {
 	toString, _ := util.GenerateToken(user.Id, user.Password)
 	c.JSON(http.StatusOK, toString)
 	return nil
-
+	*/
 }

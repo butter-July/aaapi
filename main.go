@@ -3,8 +3,6 @@ package main
 import (
 	"aaapi/config"
 	"aaapi/login"
-	"aaapi/register"
-
 	"net/http"
 
 	//"aaapi/util"
@@ -24,6 +22,6 @@ func main() {
 	})
 	e.GET("/login", login.Login)
 
-	e.GET("/register", register.Register)
+	//e.GET("/register", register.Register)
 	e.Logger.Fatal(e.Start(":8080"))
 }

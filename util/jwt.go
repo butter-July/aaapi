@@ -51,6 +51,7 @@ func ValidateToken(tokenString string) (*Claims, error) {
 }
 
 // 这里是jwt认证
+
 func ROleMiddleware(id int) echo.HandlerFunc {
 	return func(c echo.Context) error {
 		tokenString, err := c.Cookie("Authorization")
@@ -59,6 +60,7 @@ func ROleMiddleware(id int) echo.HandlerFunc {
 
 			return nil
 		}
+
 		claim, err := ValidateToken(tokenString.Name)
 		if err != nil {
 			c.JSON(http.StatusUnauthorized, "unauthorized")
@@ -74,6 +76,7 @@ func ROleMiddleware(id int) echo.HandlerFunc {
 			return nil
 
 		}
+
 		return nil
 	}
 

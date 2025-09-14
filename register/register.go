@@ -11,7 +11,7 @@ import (
 
 func Register(c echo.Context) error { //注册
 	user := User.User{}
-	db, err := config.DatabaseInit() //可是为什么显示会locked
+	db, err := config.DatabaseInit()
 	if err != nil {
 		return c.String(http.StatusInternalServerError, err.Error())
 	}
@@ -27,6 +27,7 @@ func Register(c echo.Context) error { //注册
 		user.Password,
 		user.CreatedAt,
 	}
+
 	db.SetMaxOpenConns(2)
 	stmt, err := db.Prepare("INSERT INTO User(username,email,password) VALUES(?,?,?)")
 	if err != nil {
@@ -42,4 +43,14 @@ func Register(c echo.Context) error { //注册
 	fmt.Println(affect)
 	return nil
 
+	/*	var user User.User
+		if err := c.Bind(&user); err != nil {
+			return c.String(http.StatusInternalServerError, "invalid input")
+		}
+		hasedPassword, err := bcrypt.GenerateFromPassword([]byte(user.Password), bcrypt.DefaultCost)
+		if err != nil {
+			return c.JSON(http.StatusInternalServerError, "error hashing password")
+
+		}
+	*/
 }
