@@ -1,27 +1,25 @@
 package main
 
 import (
-	"aaapi/config"
-	"aaapi/login"
-	"net/http"
+	"aaapi/database"
+	"aaapi/router"
 
-	//"aaapi/util"
-	"github.com/labstack/echo/v4"
+	"go.uber.org/zap"
 )
 
 func main() {
-	_, err := config.DatabaseInit()
+	logger, _ := zap.NewProduction()
+	defer logger.Sync()
+
+	zap.ReplaceGlobals(logger)
+
+	db, err := database.Connect("identifier.sqlite")
 	if err != nil {
-		panic(err)
+		zap.L().Fatal("Failed to connect to database", zap.Error(err))
 	}
 
-	e := echo.New()
-	e.GET("/resource", func(c echo.Context) error {
-		c.String(http.StatusOK, "Hello, World!")
-		return nil
-	})
-	e.GET("/login", login.Login)
-
-	//e.GET("/register", register.Register)
-	e.Logger.Fatal(e.Start(":8080"))
+	server := router.NewServer(db)
+	if err := server.Run(); err != nil {
+		zap.L().Fatal("Failed to start server", zap.Error(err))
+	}
 }

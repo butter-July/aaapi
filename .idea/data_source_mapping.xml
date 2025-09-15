@@ -2,5 +2,6 @@
 <project version="4">
   <component name="DataSourcePerFileMappings">
     <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/c2b4c8a2-90e1-4a9c-8a1a-2cf8f04c8ea6/console.sql" value="c2b4c8a2-90e1-4a9c-8a1a-2cf8f04c8ea6" />
+    <file url="file://$PROJECT_DIR$/router/server.go" value="c2b4c8a2-90e1-4a9c-8a1a-2cf8f04c8ea6" />
   </component>
 </project>
